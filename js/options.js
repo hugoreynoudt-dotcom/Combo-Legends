@@ -32,10 +32,13 @@ function dmgTag(t){try{
 /* ---- menus ---- */
 const optRange=(k,lbl)=>`<label class="optr"><span>${lbl}<b id="ov-${k}">${opt()[k]}%</b></span><input type="range" min="0" max="100" step="5" value="${opt()[k]}" oninput="opt().${k}=+this.value;$('ov-${k}').textContent=this.value+'%';optSave()" onchange="${k=="sfx"?"sfxPlay('tap')":""}"></label>`;
 const optTog=(k,lbl,sub,again)=>`<button class="optt${opt()[k]?" on":""}" onclick="opt().${k}=!opt().${k};optSave();${again}()"><span>${lbl}<small>${sub}</small></span><i>${opt()[k]?"Activé":"Désactivé"}</i></button>`;
+/* petite ligne d'état pour comprendre un souci de son sur un téléphone */
+function sonEtat(){try{const b=MUS.bg;return`État du son : ${MUS.started?"démarré":"pas démarré"} · moteur ${MUS.noCtx?"simple":MUSCTX?MUSCTX.state:"aucun"} · musique ${b.paused?"en pause":"en lecture"} (${b.readyState}${b.error?" erreur "+b.error.code:""}) · volume ${Math.round(musVol()*100)}`}catch(e){return"État du son : "+e.message}}
+setInterval(()=>{const e=$("sonetat");if(e)e.textContent=sonEtat()},1000);
 showMusic=function(){openMenu();$("menu").innerHTML=`<div class="mp wide"><h2>🎵 Musique et sons</h2><div class="optbox">
 ${optTog("mute","Couper tout le son","Musique et bruitages","showMusic")}
 ${optRange("mus","Musique")}${optRange("sfx","Bruitages")}
-</div><div class="act"><button onclick="showSettings()">Retour</button></div></div>`};
+</div><div class="inf"><small id="sonetat">${sonEtat()}</small></div><div class="act"><button onclick="showSettings()">Retour</button></div></div>`};
 function showFightOpt(){openMenu();const o=opt();$("menu").innerHTML=`<div class="mp wide"><h2>⚔️ Options de combat</h2><div class="optbox">
 <div class="optl">Vitesse des animations<span class="vb">${[[1,"Normale"],[1.5,"Rapide"],[2,"Très rapide"],[3,"Éclair"]].map(([v,n])=>`<button class="${o.speed==v?"on":""}" onclick="opt().speed=${v};optSave();showFightOpt()">${n}</button>`).join(" ")}</span></div>
 ${optTog("preview","Aperçu des dégâts","Affiche sur chaque carte les dégâts qu’elle ferait","showFightOpt")}

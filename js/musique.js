@@ -10,7 +10,7 @@ const MUS={bg:new Audio(),sum:null,cur:null,want:null,started:false,sumOn:false,
 MUS.bg.loop=true;MUS.bg.preload="auto";
 /* Web Audio : le volume et les fondus marchent aussi sur iPhone (hors ouverture directe du fichier) */
 const MUSCTX=(location.protocol!="file:"&&(window.AudioContext||window.webkitAudioContext))?new(window.AudioContext||window.webkitAudioContext)():null;
-function musWire(a){if(!MUSCTX||a._g)return;try{const s=MUSCTX.createMediaElementSource(a),g=MUSCTX.createGain();s.connect(g);g.connect(MUSCTX.destination);a._g=g}catch(e){}}
+function musWire(a){if(!MUSCTX||a._g||MUS.noCtx)return;try{const s=MUSCTX.createMediaElementSource(a),g=MUSCTX.createGain();s.connect(g);g.connect(MUSCTX.destination);a._g=g}catch(e){}}
 const musGet=a=>a._g?a._g.gain.value:a.volume;
 const musSet=(a,v)=>{v=Math.max(0,Math.min(1,v));if(a._g)a._g.gain.value=v;else a.volume=v};
 const musVol=()=>typeof optMus=="function"?optMus():(VOLS[SV.vol]||0); /* réglé dans options.js */
@@ -37,7 +37,13 @@ new MutationObserver(musSoon).observe($("app"),{attributes:true,attributeFilter:
 /* iPhone : jouer comme un lecteur de musique (sinon le bouton silencieux coupe tout) */
 try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
 /* le téléphone met le moteur audio en pause (appli changée, écran verrouillé, appel) : on le relance à chaque toucher */
-const musWake=()=>{if(MUSCTX&&MUSCTX.state!="running")MUSCTX.resume().catch(()=>{})};
+/* si le moteur audio refuse de repartir, la musique passe par un lecteur simple (sans fondus sur iPhone, mais elle joue) */
+function musPlain(){if(MUS.noCtx)return;MUS.noCtx=true;const o=MUS.bg,n=new Audio();clearInterval(o._f);o.pause();
+ n.loop=true;n.preload="auto";n.volume=0;if(MUS.cur){n.src=MUS.cur;try{n.currentTime=o.currentTime}catch(e){}}MUS.bg=n;
+ if(MUS.sum&&MUS.sum._g){clearInterval(MUS.sum._f);MUS.sum.pause();MUS.sum=null}musApply()}
+let _musChk=0;
+const musWake=()=>{if(!MUSCTX||MUS.noCtx||MUSCTX.state=="running")return;MUSCTX.resume().catch(()=>{});
+ clearTimeout(_musChk);_musChk=setTimeout(()=>{if(MUSCTX.state!="running")musPlain()},1500)};
 const musStart=()=>{musWake();if(MUS.started){if(MUS.bg.paused&&!MUS.sumOn)musApply();return}MUS.started=true;musDetect();musApply()};
 ["pointerdown","touchstart","touchend","click","keydown"].forEach(e=>addEventListener(e,musStart,{passive:true}));
 document.addEventListener("visibilitychange",()=>{if(document.hidden){MUS.bg.pause();MUS.sum&&MUS.sum.pause()}else{musWake();MUS.sum&&MUS.sumOn&&!MUS.sum.ended&&MUS.sum.play().catch(()=>{});musApply()}});
