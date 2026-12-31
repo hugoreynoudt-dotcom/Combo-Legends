@@ -1,0 +1,15 @@
+/* Choix de l'équipe de départ */
+.tuov.dpov{z-index:210;overflow-y:auto;align-items:flex-start;box-sizing:border-box}
+.tuov .tubx.dpbx{box-sizing:border-box;width:100%;max-width:760px;margin:auto}
+.dpbx h2{font-size:clamp(18px,5vw,24px)}
+.dpin{text-align:center;margin:0 0 14px;opacity:.9;line-height:1.4}
+.dpl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.dpe{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px;display:flex;flex-direction:column;min-width:0}
+.dpe h3{margin:0;text-align:center;color:#ffc83d}
+.dptg{display:block;text-align:center;font-size:13px;opacity:.75;margin:2px 0 10px}
+.dpc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.dpc figure{margin:0;text-align:center;min-width:0}
+.dpc img{width:100%;aspect-ratio:5/7;object-fit:cover;border-radius:8px;display:block}
+.dpc figcaption{font-size:11px;margin-top:3px;line-height:1.2}
+.dpe p{font-size:13.5px;line-height:1.45;flex:1;margin:10px 0}
+.dpe .tuac button{padding:10px;font-size:15px}

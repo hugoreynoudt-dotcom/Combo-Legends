@@ -1,0 +1,94 @@
+﻿.pfi{position:absolute;top:calc(max(10px,env(safe-area-inset-top,0px)) + 48px);left:10px;z-index:3;width:56px;height:56px;border-radius:50%;border:3px solid #ffd54a;padding:0;overflow:hidden;background:#1b1f2a;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.5)}
+.pfi img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;transform:scale(2);transform-origin:65% 34%;display:block}
+#pf{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.85);overflow:auto;padding:16px;color:#fff}
+#pf .bx{max-width:420px;margin:auto;background:#1b1f2a;border-radius:16px;padding:16px;text-align:center}
+#pf input,#pf select{font:inherit;width:100%;padding:8px;border-radius:10px;margin:4px 0;background:#2b303d;color:#fff;border:1px solid #555}
+#pf .av{width:110px;border-radius:12px}#pf .st{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+#pf .st div{background:#2b303d;border-radius:10px;padding:8px;font-size:12px}#pf .st b{display:block;font-size:22px}
+#pf button{font:inherit;padding:10px 24px;border-radius:12px;border:0;background:#4f7fe0;color:#fff}
+
+
+
+#menu .ivt{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+#menu .ivt button{margin:0;min-width:0;padding:10px 4px;font-size:13px;font-weight:800;border-radius:999px;color:#fff;background:#241b45;border:1px solid #5b4a99}
+#menu .ivt button.on{background:linear-gradient(135deg,#7a3cff,#b3261e);border-color:#ffd54a}
+#menu .iva{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:420px;margin:0 auto 10px}
+#menu .iva button{margin:0;min-width:0;min-height:52px;display:flex;align-items:center;justify-content:center;gap:4px;padding:8px;font-size:14px;font-weight:900;border-radius:14px;color:#fff;background:linear-gradient(180deg,#3d7bff,#2346b8);border:2px solid #9cc0ff;box-shadow:0 3px 0 #14275f}
+#menu .iva button:nth-child(2){color:#3a1c00;background:linear-gradient(180deg,#ffe27a,#f5a300);border-color:#fff1b8;box-shadow:0 3px 0 #8a5a00}
+#menu .iva button:nth-child(3){grid-column:1/-1;min-height:40px;font-size:13px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);box-shadow:none}
+#menu .iva button:active{transform:translateY(2px)}
+#menu .iva button:disabled{filter:grayscale(.8);opacity:.5}
+
+#menu .ivp .mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px}
+#menu .ivp .mg>div{width:auto;min-width:0;max-width:76px;margin:0;font-size:9px}
+#menu .ivp .mg img{width:100%;height:auto}
+
+.coin-ov.rev button.rvok{min-width:180px;min-height:46px;padding:10px 28px;font-size:16px;font-weight:900;white-space:pre;color:#3a1c00;background:linear-gradient(180deg,#ffe27a,#f5a300);border:2px solid #fff1b8;border-radius:999px;box-shadow:0 4px 0 #8a5a00,0 0 18px rgba(255,213,74,.55)}
+.coin-ov.rev button.rvok:active{translate:0 3px;box-shadow:0 1px 0 #8a5a00}
+
+.dbi.codei{top:calc(max(10px,env(safe-area-inset-top,0px)) + 348px)}
+.dbi.codei.noadv{top:calc(max(10px,env(safe-area-inset-top,0px)) + 268px)}
+.dbi.codei .tree{font-size:32px;line-height:42px;height:42px}
+
+/* Téléphone : onglets sur une seule ligne, à faire glisser de gauche à droite */
+@container (max-width:700px){
+ #menu .tabs:not(.ivt){display:flex;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x pan-y;min-width:0;max-width:100%;flex-shrink:0;padding:3px}
+ #menu .tabs:not(.ivt)::-webkit-scrollbar{display:none}
+ #menu .tabs:not(.ivt) button{flex:0 0 auto;white-space:nowrap;padding:10px 16px;margin:0;min-height:44px}
+ /* fondu sur les bords quand il reste des onglets à gauche (og) ou à droite (od) : voir js/onglets.js */
+ #menu .tabs.od:not(.ivt){-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 42px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 42px),transparent)}
+ #menu .tabs.og:not(.ivt){-webkit-mask-image:linear-gradient(to right,transparent,#000 42px);mask-image:linear-gradient(to right,transparent,#000 42px)}
+ #menu .tabs.og.od:not(.ivt){-webkit-mask-image:linear-gradient(to right,transparent,#000 42px,#000 calc(100% - 42px),transparent);mask-image:linear-gradient(to right,transparent,#000 42px,#000 calc(100% - 42px),transparent)}
+ #menu .tabs:not(.ivt){cursor:grab}
+ #menu .tabs.glisse:not(.ivt){cursor:grabbing;user-select:none}
+ #menu .tabs.glisse:not(.ivt) button{pointer-events:none}
+}
+
+/* Liste des paliers */
+#menu .pals{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;padding:10px;border-radius:16px;background:#1b1433;border:1px solid #5b4a99;color:#fff;text-align:center}
+#menu .pal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;padding:9px 12px;border-radius:999px;background:#2b2150;font-size:13px;font-weight:700}
+#menu .pal.on{background:linear-gradient(135deg,#7a3cff,#b3261e);box-shadow:0 0 0 2px #ffd54a}
+
+/* Calendrier de l'Avent : bouton Tout récupérer */
+#menu .act button.advall{background:linear-gradient(180deg,#ffc83d,#ff9f1a);color:#2a1a00;font-weight:700;border:0}
+/* Rush Battle : conseil 35 persos */
+.rush-reco{border:1px solid rgba(255,200,61,.5);background:rgba(255,200,61,.1);font-size:13.5px;line-height:1.45}
+/* Événements à niveaux : seuls les onglets de niveau défilent, pas toute la page */
+.evd .ep{min-width:0;max-width:100%}
+.evd{max-width:100%}
+/* Pioche (Deck) en combat : forme d'une carte pour voir toute la protection, cadre compris */
+.piles div.pile,.cmb-grp>div.pile{aspect-ratio:300/419;min-height:0!important;height:auto;padding:0;border:0!important;border-radius:9px;background-size:100% 100%!important;background-color:transparent!important;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.5)}
+/* Mini-jeux : carte « Qui est-ce ? » */
+.mjc{border-radius:16px;overflow:hidden;background:linear-gradient(180deg,rgba(43,37,96,.92),rgba(20,18,44,.95));border:1px solid rgba(255,214,0,.35);box-shadow:0 6px 18px rgba(0,0,0,.45);margin-bottom:12px}
+.mjh{position:relative;display:flex;align-items:center;gap:12px;padding:14px;min-height:112px;background:radial-gradient(circle at 18% 50%,rgba(255,214,0,.35),transparent 60%),linear-gradient(135deg,#3a1d7a,#1b3f8f)}
+.mjsil{position:relative;width:92px;height:96px;flex:0 0 92px}
+.mjsil img{position:absolute;top:0;width:62px;border-radius:7px;filter:brightness(0) drop-shadow(0 0 6px rgba(255,214,0,.7));opacity:.85}
+.mjsil img:nth-child(1){left:0;transform:rotate(-12deg)}.mjsil img:nth-child(2){left:15px;top:4px;z-index:1}.mjsil img:nth-child(3){left:30px;transform:rotate(12deg)}
+.mjq{position:absolute;left:44px;top:50%;transform:translateY(-50%);z-index:2;font-size:44px;font-weight:900;color:#ffd600;text-shadow:0 2px 8px #000,0 0 14px rgba(255,214,0,.8)}
+.mjt b{display:block;font-size:22px;color:#ffd600;text-shadow:0 2px 6px rgba(0,0,0,.6)}.mjt small{display:block;margin-top:4px;font-size:13px;line-height:1.4;opacity:.92}
+.mjst{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px 12px 4px}
+.mjst div{background:rgba(255,255,255,.07);border-radius:10px;padding:6px 2px;text-align:center;font-size:11px;opacity:.95}.mjst b{display:block;font-size:18px;color:#fff}
+.mjday{margin:8px 12px 0;padding:8px 10px;border-radius:10px;font-size:13px;background:rgba(255,255,255,.07)}
+.mjday.go{background:rgba(255,214,0,.16);border:1px solid rgba(255,214,0,.45)}.mjday.ok{background:rgba(46,160,90,.22)}.mjday.ko{background:rgba(200,60,60,.2)}
+.mjb{display:flex;flex-wrap:wrap;gap:8px;padding:12px}.mjb button{flex:1 1 auto;min-height:44px;font-weight:700}
+.mjb .mjgo{flex:1 1 100%;background:linear-gradient(180deg,#ffc83d,#ff9f1a);color:#2a1a00;border:0;font-size:16px}
+.mjn{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:#e53935;color:#fff;font-style:normal;font-size:12px}
+.mjc.mjlk{padding:14px;text-align:center;font-size:13px;opacity:.6;border-style:dashed;border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.04)}
+/* Mini-jeu Union des Guerriers */
+.mju{border-color:rgba(120,190,255,.45)}
+.mjub{width:100%;aspect-ratio:1762/315;background-size:cover;background-position:center}
+.mjut{padding:10px 12px 0}.mjut small{font-size:13px;line-height:1.45;opacity:.92}
+.mjst.mjst2{grid-template-columns:repeat(2,1fr)}
+.mju .mjgo{background:linear-gradient(180deg,#6fb8ff,#2f7de0);color:#fff}
+.mjt.mjut b{display:inline;font-size:inherit;color:#9fd0ff;text-shadow:none}
+
+/* Fiche carte : l'image de la carte en fond */
+.dt.dtbg{background-color:#2a2a2a;background-size:cover;background-position:center 18%;padding:min(46%,230px) 12px 12px;cursor:zoom-in}
+.dt.dtbg .dr{cursor:zoom-in}
+.dt.dtbg .dh,.dt.dtbg .de{background:rgba(70,110,175,.78);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-shadow:0 2px 10px rgba(0,0,0,.35);cursor:default}
+.dt.dtbg .efb{background:rgba(255,255,255,.45)}
+
+/* Goku possédé : jauge de changement de corps */
+.gyj{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:60;background:rgba(40,10,60,.9);color:#fff;border:2px solid #e8590c;border-radius:12px;padding:5px 12px 9px;font-size:13px;font-weight:700;white-space:nowrap;pointer-events:none;overflow:hidden}
+.gyj i{position:absolute;left:0;bottom:0;height:4px;background:#ff922b;transition:width .4s}
+.gyj.plein{background:rgba(120,20,20,.92);border-color:#ff6b6b;padding-bottom:5px}

@@ -1,0 +1,27 @@
+/* ===== Options (voir js/options.js) ===== */
+.optbox{display:flex;flex-direction:column;gap:12px;margin:10px 0;text-align:left}
+.optr{display:flex;flex-direction:column;gap:6px;background:#2b2f3c;border-radius:12px;padding:12px 14px;color:#fff;font-weight:700}
+.optr span{display:flex;justify-content:space-between}.optr b{color:#ffd54a}
+.optr input{width:100%;accent-color:#ffd54a;height:28px}
+.optt{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#2b2f3c;color:#fff;border:0;border-radius:12px;padding:12px 14px;font:inherit;font-weight:700;text-align:left;cursor:pointer}
+.optt small{display:block;font-weight:400;opacity:.7;font-size:12px;margin-top:2px}
+.optt i{font-style:normal;flex:0 0 auto;padding:6px 10px;border-radius:8px;background:#555;font-size:13px}
+.optt.on i{background:#2e9e4f}
+.optl{display:flex;flex-direction:column;gap:6px;background:#2b2f3c;border-radius:12px;padding:12px 14px;color:#fff;font-weight:700}
+
+/* aperçu des dégâts sur les cartes */
+.card,.cmb-card{position:relative}
+.dmgtag{position:absolute;right:-4px;top:-8px;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.6);background:rgba(15,15,25,.88);color:#ffd54a;border:2px solid #ffd54a;border-radius:10px;padding:1px 8px;font-weight:900;font-size:15px;white-space:nowrap;pointer-events:none}
+.dmgtag.ko{color:#fff;background:#b3122e;border-color:#ffb3b3}
+.dmgtag.heal{color:#8dffb0;border-color:#4cff8a}
+.dmgtag.off{color:#aaa;border-color:#777}
+.card:disabled .dmgtag,.cmb-card.off .dmgtag{opacity:.5}
+
+/* mode sans flashs : pas de flash blanc, d'éclairs clignotants, de tremblement ni de surbrillance */
+html.noflash .ivflash,html.noflash .ivbolt{display:none!important}
+html.noflash #app.shake{animation:none!important}
+html.noflash .ch.hit{animation:htsoft .5s!important}
+html.noflash .ch.ko{animation:kosoft .9s forwards!important}
+html.noflash .ch.heal,html.noflash .ch.buff{filter:none!important}
+@keyframes htsoft{30%{transform:translateX(-6px)}60%{transform:translateX(5px)}}
+@keyframes kosoft{100%{transform:translateY(14px);opacity:.35}}

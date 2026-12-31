@@ -1,0 +1,47 @@
+/* Fonds d'écran des menus (téléphone et PC).
+   Le voile sombre (les deux valeurs rgba) garde le texte lisible. */
+ /* le fond choisi est sur tout l'écran (#menu.fda) : le cadre du menu n'est plus qu'un voile sombre */
+ #menu>.mp.fd{
+  background:rgba(6,5,12,.55);
+  backdrop-filter:blur(2px);
+ }
+ /* barre du bouton Retour : fondu doux dans le voile au lieu d'une bande noire */
+ #menu>.mp.fd{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent}
+ #menu>.mp.fd .act{background:none!important;box-shadow:none;border:0;backdrop-filter:none}
+ /* fond d'accueil personnalisé */
+ #menu.fda{background-image:var(--fd-acc)!important;background-position:center!important;background-size:cover!important}
+@container (max-width:600px){
+ /* accueil : boutons ancrés en haut (sous la barre de ressources), plus de vide au-dessus,
+    et une marge en bas pour ne pas passer sous le bandeau week-end */
+ #menu:has(>.mb){justify-content:flex-start;overflow-y:auto;scrollbar-width:none}
+ #menu:has(>.mb)::-webkit-scrollbar{display:none}
+ #menu>.mb{margin-top:84px;margin-bottom:96px;flex-shrink:0}
+ /* accueil : boutons plus étroits, à gauche des icônes */
+ #menu>.mb{width:min(60cqw,250px);margin-left:6cqw;margin-right:auto;gap:10px}
+ #menu>.mb button{font-size:clamp(14px,4cqw,17px);padding:10px 8px;line-height:1.2}
+}
+@container (max-width:360px){#menu>.mb{gap:7px}#menu>.mb button{min-height:44px;padding:8px 6px}}
+/* accueil sur téléphone : les trois cristaux (dernières ressources) sont masqués */
+@container (max-width:600px){#menu>.rb>:nth-last-child(-n+3){display:none}}
+@container (max-width:600px){#menu>.pfi{top:max(10px,env(safe-area-inset-top,0px));left:10px}}
+/* accueil : boutons un peu plus grands, sauf sur les petits écrans */
+@container (min-width:361px) and (max-width:600px){#menu>.mb{width:min(66cqw,270px);gap:11px}#menu>.mb button{min-height:54px;font-size:clamp(16px,4.6cqw,19px)}}
+/* onglet Fonds d'écran du Marché */
+.fdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:10px 0}
+.fdg>div{display:flex;flex-direction:column;gap:6px;text-align:center;background:rgba(0,0,0,.6);border-radius:12px;padding:6px;font-size:13px}
+.fdg>div>img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px}
+.fdg button,.fdg select{width:100%;min-height:44px}
+/* fonds possédés (Réglages) : la carte entière est un bouton */
+.fdg>.fdc{display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:12px;background:rgba(0,0,0,.6);border:2px solid transparent;color:#fff;font:inherit;font-size:13px;cursor:pointer}
+.fdg>.fdc img{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:9/16;object-fit:cover;border-radius:8px;margin:0}
+.fdg>.fdc.on{border-color:#ffd54a;box-shadow:0 0 12px #ffd54a88}
+.fdg button img{width:18px;height:18px;vertical-align:middle}
+/* Marché, onglet Fonds d'écran : tous les aperçus au même format (écran de téléphone),
+   nom sur 2 lignes maximum et bouton Acheter aligné en bas */
+#grid.fdm>div{display:flex;flex-direction:column;gap:4px}
+#grid.fdm>div>img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;object-position:center top;border-radius:8px}
+#grid.fdm>div>span{min-height:3.6em;line-height:1.25}
+#grid.fdm>div>button{margin-top:auto}
+/* bandeau week-end bonus (accueil) */
+#menu>.wkb{position:absolute;left:50%;bottom:62px;transform:translateX(-50%);max-width:92cqw;padding:8px 16px;border-radius:999px;background:rgba(20,14,40,.85);border:1px solid #ffd54a;color:#ffd54a;font-weight:800;font-size:14px;text-align:center;white-space:nowrap;z-index:3;pointer-events:none}
+@container (max-width:600px){#menu>.wkb{font-size:13px;padding:7px 12px}}

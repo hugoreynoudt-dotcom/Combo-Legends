@@ -1,0 +1,60 @@
+.ivfx{position:fixed;inset:0;z-index:10000;background:radial-gradient(circle at 50% 45%,#2a1458,#07040f 72%);color:#fff;overflow:hidden}
+.ivmain{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ivaura{position:absolute;width:min(92cqw,440px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--a,rgba(130,160,255,.5)) 0,transparent 68%);animation:ivpulse .9s ease-in-out infinite alternate}
+@keyframes ivpulse{from{transform:scale(.85);opacity:.7}to{transform:scale(1.12);opacity:1}}
+.ivstage{position:relative;width:min(70cqw,300px);aspect-ratio:3/4}
+.ivfig{width:100%;height:100%;display:block;object-fit:contain}
+.ivp{animation:ivpop .35s ease-out both}
+@keyframes ivpop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.ivlab{position:relative;margin-top:14px;font-size:clamp(26px,9cqw,44px);font-weight:900;letter-spacing:1px;text-shadow:0 3px 10px #000}
+.ivsub{position:relative;margin-top:6px;font-size:clamp(14px,4.4cqw,19px);font-weight:800;min-height:1.4em;text-align:center;padding:0 16px;text-shadow:0 2px 6px #000}
+.ivflash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;animation:ivfl .4s ease-out}
+@keyframes ivfl{0%{opacity:.9}100%{opacity:0}}
+.ivbolt{animation:ivbolt .18s steps(2) infinite}
+@keyframes ivbolt{50%{opacity:.15}}
+.ivskip{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:6;width:auto;min-width:0;height:auto;min-height:0;margin:0;padding:5px 12px;font-size:12px;font-weight:700;line-height:1.3;color:#fff;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.5);border-radius:999px;box-shadow:none}
+.ivball{position:absolute;width:54px;height:54px;left:calc(50% - 27px);top:calc(50% - 27px);animation:ivball 1.7s ease-in both}
+@keyframes ivball{0%{transform:rotate(var(--a)) translateY(-130px) scale(.3);opacity:0}20%{opacity:1}75%{transform:rotate(calc(var(--a) + 300deg)) translateY(-130px) scale(1)}100%{transform:rotate(calc(var(--a) + 480deg)) translateY(0) scale(.15);opacity:0}}
+.ivfl,.ivfr{position:absolute;inset:0;width:100%}
+.ivfl{animation:ivfl1 1.4s ease-in both}.ivfr{animation:ivfr1 1.4s ease-in both}
+@keyframes ivfl1{from{transform:translateX(-120%) scale(.7)}to{transform:translateX(-4%) scale(.9)}}
+@keyframes ivfr1{from{transform:translateX(120%) scale(.7)}to{transform:translateX(4%) scale(.9)}}
+.ivemb{width:min(46cqw,190px);aspect-ratio:1;margin:auto;border-radius:50%;border:5px solid var(--c);display:flex;align-items:center;justify-content:center;font-size:84px;font-weight:900;color:var(--c);background:rgba(0,0,0,.4);box-shadow:0 0 30px var(--c);overflow:hidden}
+.ivemb img{width:100%;height:100%;object-fit:cover}
+.shard{position:absolute;inset:0;z-index:4;pointer-events:none;background:#07040f;animation:ivshard .8s cubic-bezier(.3,0,.9,.5) .1s both}
+.shard *{animation:none!important}
+@keyframes ivshard{to{transform:translate(var(--tx),var(--ty)) rotate(var(--r));opacity:0}}
+.fuov{position:fixed;inset:0;z-index:10001;background:#0b0816;color:#fff;display:flex;flex-direction:column;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) 12px 12px}
+.fuov h2{margin:0;font-size:30px;color:#ff6bd6}.fuov p{margin:4px 0 10px;font-weight:700;text-align:center}
+.fug{flex:1;min-height:0;overflow:auto;width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;align-content:start}
+.fug>div{border:3px solid transparent;border-radius:10px;font-size:10px;text-align:center}
+.fug>div.on{border-color:#ffd54a;background:rgba(255,213,74,.15)}
+.fug img{width:100%;height:auto;display:block;border-radius:7px}
+.fuov button{margin-top:10px;min-height:48px;padding:10px 34px;font-size:16px;font-weight:900;border-radius:999px;color:#3a1c00;background:linear-gradient(180deg,#ffe27a,#f5a300);border:2px solid #fff1b8}
+.fuov button:disabled{opacity:.4}
+.ivstage.ivw{width:min(90cqw,440px);aspect-ratio:auto}
+.ivemb.ivwide{width:100%;aspect-ratio:16/9;border-radius:16px;border-width:4px}
+
+/* Fusion : Goku à gauche, Vegeta à droite, puis gros plan sur Vegetto */
+.ivfl .ivfig,.ivfr .ivfig{position:absolute;top:0;width:62%;height:100%;object-fit:contain}
+.ivfl .ivfig{left:-6%}.ivfr .ivfig{right:-6%}
+.ivstage.ivplan{width:min(94cqw,460px);aspect-ratio:1}
+.ivstage.ivplan .ivfig{width:100%;height:100%;object-fit:contain}
+
+/* Invocations : paliers à gauche, boutons à droite (empilés sur téléphone en hauteur) */
+#menu .invd .tauxb{display:block;width:100%;max-width:420px;margin:0 auto 8px;min-height:44px;font-weight:800;font-size:14px;color:#fff;background:#241b45;border:1px solid #ffd54a;border-radius:999px;cursor:pointer}
+#menu .invd .act.iva{position:static;background:none;padding:0}
+@container (min-width:601px){
+ #menu .invz{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:center;margin-bottom:10px}
+ #menu .invz .pals,#menu .invz .inf,#menu .invd .act.iva{margin:0}
+ #menu .invd .tauxb{margin-bottom:8px}
+}
+/* Vedettes : la lueur suit la forme réelle de la carte (drop-shadow) ;
+   rendu lissé (couche GPU) pour éviter l'effet pixelisé des grandes images réduites */
+#menu .ivv{width:23%;max-width:120px;min-width:0;height:auto;filter:drop-shadow(0 0 6px #ffd54a);transform:translateZ(0);will-change:transform;backface-visibility:hidden}
+/* Ressources des Invocations : une pastille derrière chacune */
+#menu .rb2.rbp{gap:8px;justify-content:space-between}
+#menu .rb2.rbp>*{display:inline-flex;align-items:center;gap:4px;padding:4px 10px 4px 6px;border-radius:999px;background:rgba(10,8,25,.7);border:1px solid rgba(255,213,74,.45);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+#menu .rb2.rbp img{margin-right:0!important}
+.rcp.tauxf{max-height:88vh;overflow:auto;text-align:left}
+.rcp.tauxf>button{display:block;margin:12px auto 0}

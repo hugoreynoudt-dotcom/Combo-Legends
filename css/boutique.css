@@ -1,0 +1,26 @@
+.shp{display:flex;flex-direction:column;gap:10px;padding:4px 0}
+.shc{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15)}
+.shi{flex:0 0 64px;height:64px;display:flex;align-items:center;justify-content:center}
+.shi img{max-width:100%;max-height:100%;object-fit:contain}
+.sht{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:left}
+.sht b{font-size:16px}.sht small{opacity:.75;font-size:12px}
+.shc>button{flex:0 0 auto;min-width:84px;min-height:44px;margin:0;padding:8px 12px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:15px;font-weight:900;border-radius:12px;color:#3a1c00;background:linear-gradient(180deg,#ffe27a,#f5a300);border:2px solid #fff1b8}
+.shc>button img{width:20px;height:20px}
+.shc>button:disabled{filter:grayscale(.8);opacity:.45}
+.shopov{position:fixed;inset:0;z-index:10002;background:radial-gradient(circle at 50% 42%,#3a1c6e,#07040f 75%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.shr{width:min(46cqw,170px);height:min(46cqw,170px);display:flex;align-items:center;justify-content:center;animation:ivpop .45s ease-out both}
+.shr img{max-width:100%;max-height:100%;object-fit:contain}
+.shx{font-size:26px;font-weight:900;text-shadow:0 3px 10px #000}
+.shopov button{margin-top:6px;min-height:46px;padding:10px 34px;font-size:16px;font-weight:900;border-radius:999px;color:#3a1c00;background:linear-gradient(180deg,#ffe27a,#f5a300);border:2px solid #fff1b8}
+.shi>img{width:60px!important;height:auto!important;margin:0!important}
+.coin-ov .rcp{max-height:66vh;overflow-y:auto}
+.cdf{display:flex;gap:8px;margin:8px 0}
+.cdf input{flex:1;min-width:0;min-height:48px;padding:10px 12px;font-size:16px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff}
+.cdf button{flex:0 0 auto;min-height:48px;padding:10px 18px;font-size:15px;font-weight:900;border-radius:12px;color:#3a1c00;background:linear-gradient(180deg,#ffe27a,#f5a300);border:2px solid #fff1b8}
+
+/* Quantité de capsules */
+.shq{display:flex;justify-content:flex-end;gap:8px}
+.shq button,.shq input{min-height:44px;min-width:44px;margin:0;border-radius:12px;font-size:16px;font-weight:900;text-align:center}
+.shq input{width:80px}
+.shopov{overflow-y:auto;justify-content:safe center}
+.shopov .shr.shmini{width:80px;height:80px;flex:0 0 auto}

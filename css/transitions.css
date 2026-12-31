@@ -1,0 +1,16 @@
+/* ===== Transitions entre les écrans (légères : seulement déplacement et transparence) ===== */
+.mp.trfwd{animation:trfwd .26s cubic-bezier(.2,.8,.25,1) both}
+.mp.trback{animation:trback .26s cubic-bezier(.2,.8,.25,1) both}
+.mp.trsame{animation:trsame .14s ease-out both}
+@keyframes trfwd{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes trback{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+@keyframes trsame{from{opacity:.55}to{opacity:1}}
+.mb.trhub{animation:trhub .3s ease-out both}
+@keyframes trhub{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+#app.trbattle{animation:trbat .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes trbat{from{opacity:0;transform:scale(1.07)}to{opacity:1;transform:none}}
+.trflash{position:fixed;inset:0;z-index:9000;background:#fff;pointer-events:none;animation:trfl .45s ease-out both}
+@keyframes trfl{0%{opacity:.7}100%{opacity:0}}
+.coin-ov,.fuov,.shopov{animation:trov .22s ease-out both}
+@keyframes trov{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.mp.trfwd,.mp.trback,.mp.trsame,.mb.trhub,#app.trbattle,.coin-ov,.fuov,.shopov{animation:none}.trflash{display:none}}

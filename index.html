@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Combo Legends – Prototype</title>
+<script>
+/* PC (écran plus large que haut) : le jeu s'affiche en écran vertical de téléphone, centré (voir css/pc.css).
+   Les règles « téléphone » du CSS utilisent @container : elles suivent la largeur du jeu, pas celle de l'écran. */
+(()=>{const f=()=>document.documentElement.classList.toggle("pc",innerWidth>innerHeight&&innerWidth>700);f();addEventListener("resize",f)})();
+</script>
+<link rel="stylesheet" href="css/pc.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/ajouts.css">
+<link rel="stylesheet" href="css/invocation.css">
+<link rel="stylesheet" href="css/boutique.css">
+<link rel="stylesheet" href="css/mobile.css">
+<link rel="stylesheet" href="css/transitions.css"><link rel="stylesheet" href="css/combat-mobile.css"><link rel="stylesheet" href="css/fonds-menus.css"><link rel="stylesheet" href="css/options.css"><link rel="stylesheet" href="css/manga.css"><link rel="stylesheet" href="css/depart.css"></head><body><div id="menu"></div><div id="app" style="display:none"></div>
+<script src="js/cartes.js"></script>
+<script src="js/jeu.js"></script><script src="js/sorties.js"></script>
+<script src="js/animation-invocation.js"></script>
+<script src="js/boutique.js"></script>
+<script src="js/quotidiennes.js"></script>
+<script src="js/shenron.js"></script>
+<script src="js/codes.js"></script>
+<script src="js/musique.js"></script>
+<script src="js/bruitages.js"></script>
+<script src="js/transitions.js"></script>
+<script src="js/profil.js"></script>
+<script src="js/invocations.js"></script>
+<script src="js/combat-explosif.js"></script>
+<script src="js/combat-broly.js"></script>
+
+
+
+
+<script src="js/combat-mobile.js"></script><script src="js/fonds-menus.js"></script><script src="js/limites-cristaux.js"></script><script src="js/minijeux.js"></script><script src="js/jumeaux.js"></script><script src="js/plan0.js"></script><script src="js/combat-mort.js"></script><script src="js/goku-possede.js"></script><script src="js/enchainement.js"></script><script src="js/depart.js"></script><script src="js/tutoriel.js"></script><script src="js/rush-battle.js"></script><script src="js/options.js"></script><script src="js/onglets.js"></script><script src="js/manga.js"></script></body></html>

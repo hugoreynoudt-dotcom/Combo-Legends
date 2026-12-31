@@ -1,0 +1,8 @@
+# Fichiers qui restent sur le PC (jamais mis en ligne)
+sauvegardes/
+documents/
+outils/
+.claude/
+*.zip
+Thumbs.db
+desktop.ini

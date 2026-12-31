@@ -1,0 +1,52 @@
+﻿/* VERSION TEST : terrain téléphone */
+body.mob-fight{overflow:hidden}
+body.mob-fight #snd{display:none}
+#app.mob{padding:0;gap:0;max-width:none}
+.cmb{position:fixed;inset:0;z-index:5;display:flex;gap:6px;padding:calc(6px + env(safe-area-inset-top,0px)) 6px calc(6px + env(safe-area-inset-bottom,0px));background:inherit}
+.cmb-board{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.cmb-row{flex:1 1 0;min-height:0;display:flex;justify-content:center;gap:10px}
+.cmb .ch{position:relative;height:100%;width:auto;max-width:48%;aspect-ratio:5/7;margin:0;padding:0;overflow:hidden}
+.cmb .ch img{width:100%;height:100%;object-fit:contain}
+.cmb-inf{position:absolute;left:0;right:0;bottom:0;padding:2px;font-size:10px;line-height:1.2;text-align:center;color:#fff;background:rgba(10,8,30,.86);pointer-events:none}
+.cmb-inf .tag{font-size:9px}
+/* récap du milieu : pastille flottante entre les deux persos actifs, sans prendre de place
+   (les deux équipes restent face à face et les cartes gardent leur taille) */
+.cmb-board{position:relative}
+.cmb-strip{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:max-content;max-width:94%;max-height:30%;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 10px;border-radius:12px;background:rgba(10,8,30,.82);border:1px solid rgba(255,255,255,.18);box-shadow:0 2px 10px rgba(0,0,0,.5);overflow-y:auto;scrollbar-width:none;line-height:1.25;text-align:center;font-size:12px;color:var(--tx)}
+.cmb-strip button{margin:2px;min-height:40px}
+.cmb-log{opacity:.85;font-size:11px}
+.cmb-strip:empty{display:none}
+.cmb-rail{width:88px;flex:0 0 auto;display:flex;flex-direction:column;justify-content:space-between}
+.cmb-grp{display:flex;flex-direction:column;gap:5px;text-align:center;font-size:12px;color:#fff}
+.cmb-grp>div{border:1px solid #6a5ab0;border-radius:10px;padding:6px 2px;background:#1b1433}
+.cmb-grp>div.pile{background-size:cover;background-position:center;min-height:11vh;border-color:#f5c518;text-shadow:0 1px 3px #000,0 0 6px #000;font-weight:700}
+.cmb-btn,.cmb-hand,.cmb-play{border:0;border-radius:12px;min-height:44px;font:inherit;font-size:13px;font-weight:800;color:#fff;background:#4a3a8c}
+.cmb-end{margin-top:8px;min-height:52px;background:#d9481c}
+.cmb-btn:disabled,.cmb-play:disabled{opacity:.45}
+.cmb-hand{min-height:58px;background:#1f8f5f}
+.cmb-hand.glow{box-shadow:0 0 0 2px #ffe27a,0 0 14px #ffd54a}
+.cmb-veil{position:absolute;inset:0;background:rgba(0,0,0,.4)}
+.cmb-drawer{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:#140f2b;border-top:2px solid #6a5ab0}
+.cmb-cards{display:flex;gap:10px;overflow-x:auto;padding:8px 2px 2px;touch-action:pan-x}
+.cmb-card{flex:0 0 31%;transition:transform .15s}
+.cmb-card img{width:100%;display:block;border-radius:8px;pointer-events:none;-webkit-touch-callout:none}
+.cmb-card.off{filter:grayscale(1) brightness(.55)}
+.cmb-card.sel{transform:translateY(-6px);outline:3px solid #ffe27a;border-radius:8px}
+.cmb-play{background:#1f8f5f}
+/* fenêtre de choix en défense (esquiver / encaisser / changer de perso) */
+.cmb-pop{position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.45)}
+.cmb-popbox{width:min(100%,320px);padding:16px 14px 14px;border-radius:16px;background:linear-gradient(160deg,#231a48,#140f2b);border:2px solid #ffd54a;box-shadow:0 10px 30px rgba(0,0,0,.6);text-align:center;color:#fff;animation:cmbpop .18s ease-out}
+@keyframes cmbpop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.cmb-popq{font-size:15px;font-weight:800;line-height:1.35;margin-bottom:12px}
+.cmb-popbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.cmb-popb{flex:1 1 40%;min-height:46px;margin:0;border:0;border-radius:12px;font:inherit;font-size:14px;font-weight:800;color:#fff;background:#3a3f5c;cursor:pointer}
+.cmb-popb.main1{background:linear-gradient(180deg,#6ea0ff,#2f6fdc)}
+.cmb .ch,.cmb-card{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+/* Infos du combat repliables : réduites, une pastille sur le côté gauche + seulement les boutons d'action */
+.cmb-strip .cmb-itog{min-height:26px!important;margin:0 0 2px;padding:2px 10px;font-size:12px;font-weight:700;border-radius:999px;background:#2b2560;color:#fff;border:1px solid rgba(255,255,255,.25);box-shadow:none}
+.cmb-strip.mini{left:4px;transform:translateY(-50%);max-width:58%;padding:3px;gap:2px;align-items:flex-start;background:rgba(10,8,30,.55);border-color:rgba(255,255,255,.12)}
+.cmb-strip.mini>.cmb-hid{display:none}
+
+/* bouton du son dans la colonne de droite du combat ; son menu s'ouvre au-dessus du terrain */
+.cmb-grp>.cmb-snd{font-size:12px;padding:6px 4px;min-height:34px;background:#2b2560}
+body.mob-fight #sndm{z-index:80}
