@@ -8,7 +8,9 @@
 
    Pour modifier un niveau : change la ligne dans RUSH_LEVELS ci-dessous.
    team : ids des persos (voir js/cartes.js) · hp : multiplicateur de PV · atk : ATK en plus
-   rw   : récompense (pieces, orbs = Pièces Dragon, res = cristal "bleu" / "violet" / "irise", nres = nombre de cristaux) */
+   Récompense : UNE seule, quand les 5 niveaux sont battus (RUSH_RW ci-dessous), une fois par semaine et par Rush.
+   (pieces, orbs = Pièces Dragon, res = cristal "bleu" / "violet" / "irise", nres = nombre de cristaux) */
+const RUSH_RW={pieces:150,orbs:10};
 const RUSH_IMG="images/modes/rush-battle.webp",RUSH2_IMG="images/modes/rush-battle-2.webp",
  /* Rush Battle à venir (Rush 2, 3, 4…) : affichés grisés avec un cadenas, dans cet ordre */
  RUSH_LOCK=["images/modes/rush-battle-3.webp","images/modes/rush-battle-4.webp"],RUSH_MIN=18,RUSH_RECO=35; /* RUSH_RECO : simple conseil (environ 6 persos par niveau), pas obligatoire */
@@ -16,17 +18,17 @@ const RUSH_IMG="images/modes/rush-battle.webp",RUSH2_IMG="images/modes/rush-batt
    Un perso utilisé dans le Rush 1 reste utilisable dans le Rush 2, et inversement. */
 const RUSHES=[
  {k:"rush",n:"Rush Battle 1",img:RUSH_IMG,levels:[
-  {n:"Niveau 1",team:["goku","ten","yaj"],hp:1.5,atk:0,rw:{pieces:100,orbs:10}},
-  {n:"Niveau 2",team:["ginyu","butta","recum"],hp:2,atk:0,rw:{pieces:150,orbs:15}},
-  {n:"Niveau 3",team:["pcz9exyb20a","c17","c18"],hp:2.5,atk:0,rw:{pieces:200,orbs:5,res:"bleu",nres:3}},
-  {n:"Niveau 4",team:["piccoloz","nail","daimao"],hp:3,atk:5,rw:{pieces:250,res:"violet",nres:3}},
-  {n:"Niveau 5 · Boss",team:["0y0bj1pnzek"],hp:5,atk:10,boss:true,rw:{pieces:400,orbs:15,res:"irise",nres:1}}]},
+  {n:"Niveau 1",team:["goku","ten","yaj"],hp:1.5,atk:0},
+  {n:"Niveau 2",team:["ginyu","butta","recum"],hp:2,atk:0},
+  {n:"Niveau 3",team:["pcz9exyb20a","c17","c18"],hp:2.5,atk:0},
+  {n:"Niveau 4",team:["piccoloz","nail","daimao"],hp:3,atk:5},
+  {n:"Niveau 5 · Boss",team:["0y0bj1pnzek"],hp:5,atk:10,boss:true}]},
  {k:"rush2",n:"Rush Battle 2",img:RUSH2_IMG,levels:[
-  {n:"Niveau 1",team:["ibma1iehq4q","gwg4e1jikqb","o4j6aa3j8d6"],hp:1.5,atk:0,rw:{pieces:100,orbs:10}},   /* Bardock, Toma, Sélipa */
-  {n:"Niveau 2",team:["zxixgvglsv8","ivy1rsrqdkg","2kak2f97v9j"],hp:2,atk:0,rw:{pieces:150,orbs:15}},  /* Vegeta, Roi Vegeta, Raditz */
-  {n:"Niveau 3",team:["chronoa","gokuxeno","gohanxeno"],hp:2.5,atk:0,rw:{pieces:200,orbs:5,res:"bleu",nres:3}},     /* Chronoa, Goku Xeno, Gohan Xeno */
-  {n:"Niveau 4",team:["gohanboo","gotenboo","trunksfutur"],hp:3,atk:5,rw:{pieces:250,res:"violet",nres:3}},        /* Son Gohan, Son Goten, Trunks (Futur) */
-  {n:"Niveau 5 · Boss",team:["vegetto"],hp:5,atk:10,boss:true,rw:{pieces:400,orbs:15,res:"irise",nres:1}}]}        /* Vegetto */
+  {n:"Niveau 1",team:["ibma1iehq4q","gwg4e1jikqb","o4j6aa3j8d6"],hp:1.5,atk:0},   /* Bardock, Toma, Sélipa */
+  {n:"Niveau 2",team:["zxixgvglsv8","ivy1rsrqdkg","2kak2f97v9j"],hp:2,atk:0},  /* Vegeta, Roi Vegeta, Raditz */
+  {n:"Niveau 3",team:["chronoa","gokuxeno","gohanxeno"],hp:2.5,atk:0},     /* Chronoa, Goku Xeno, Gohan Xeno */
+  {n:"Niveau 4",team:["gohanboo","gotenboo","trunksfutur"],hp:3,atk:5},        /* Son Gohan, Son Goten, Trunks (Futur) */
+  {n:"Niveau 5 · Boss",team:["vegetto"],hp:5,atk:10,boss:true}]}        /* Vegetto */
 ];
 let RI=0,RUSH_LEVELS=RUSHES[0].levels;
 function rushSel(i){RI=i;RUSH_LEVELS=RUSHES[i].levels;RSEL=[]}
@@ -66,7 +68,7 @@ function rushView(){if(!RUSHV)return rushList();
   const enemies=`<div class="rush-foes">${hp.map(x=>`<div class="rush-foe ${x.h<=0?"ko":""}"><img src="${IMG[x.c.id]}" alt=""><small>${x.c.n}</small><div class="rush-hp"><i style="width:${Math.round(x.h/x.mx*100)}%"></i></div><small>${x.h<=0?"KO":x.h+" / "+x.mx+" PV"}</small></div>`).join("")}</div>`;
   const grid=`<div class="flt rush-flt"><input placeholder="🔍 Rechercher un nom" value="${RF.q.replace(/"/g,"")}" oninput="RF.q=this.value;rushGrid()"><select onchange="RF.saga=this.value;rushGrid()">${opts(SAGAS,"Toutes les sagas",RF.saga)}</select><select onchange="RF.cat=this.value;rushGrid()">${opts(CATS,"Toutes les catégories",RF.cat)}</select><select onchange="RF.rar=this.value;rushGrid()">${opts(RARS,"Toutes les raretés",RF.rar)}</select><select onchange="RF.col=this.value;rushGrid()">${opts(COLS,"Toutes les couleurs",RF.col)}</select><label class="rush-hide"><input type="checkbox" ${RF.hide?"checked":""} onchange="RF.hide=this.checked;rushGrid()"> Masquer les persos déjà utilisés</label></div><div class="rush-grid" id="rushg"></div>`;
   const stuck=free.length<3;
-  body=`<div class="inf"><b>${lv.n}</b>${lv.boss?" 👑":""}${lv.atk?` · Ennemis ATK +${lv.atk}`:""} · PV ×${lv.hp}${enemies}<small>Récompense : ${rushRwTxt(lv.rw)}${st.claimed.includes(st.lv)?" (déjà reçue cette semaine)":""}</small></div>
+  body=`<div class="inf"><b>${lv.n}</b>${lv.boss?" 👑":""}${lv.atk?` · Ennemis ATK +${lv.atk}`:""} · PV ×${lv.hp}${enemies}<small>Récompense en battant les ${L.length} niveaux : ${rushRwTxt(RUSH_RW)}${st.claimed.includes("fin")?" (déjà reçue cette semaine)":""}</small></div>
 ${stuck?`<div class="inf rush-lock">😵 Il ne te reste que <b>${free.length}</b> perso${free.length>1?"s":""} : impossible de former une équipe.<br>Abandonne le Rush pour tout remettre à zéro.</div>`:`<div class="sech"><b>Choix d’équipe</b><span class="cnt ${RSEL.length==3?"ok":""}">${RSEL.length}/3</span></div>${teamSlots(RSEL,"rushPick")}${RSEL.length?`<button class="rush-clr" onclick="RSEL=[];rushPick()">✖ Tout désélectionner</button>`:""}
 ${rushOwned().length<RUSH_RECO?`<div class="inf rush-reco">💡 <b>Conseil :</b> on recommande au moins <b>${RUSH_RECO} persos</b> pour finir le Rush (il en faut environ 6 par niveau). Tu en as <b>${rushOwned().length}</b> : tu peux quand même tenter ta chance !</div>`:""}<div class="small rush-cnt">Persos restants : <b>${free.length}</b> · Équipes possibles : <b>${Math.floor(free.length/3)}</b></div>${grid}`}`}
  $("menu").innerHTML=`<div class="mp wide"><h2>Événements</h2>${rushTabs()}<img class="rush-ban" src="${RUSHES[RI].img}" alt="${RUSHES[RI].n}">
@@ -82,8 +84,8 @@ function rushGrid(){const g=$("rushg");if(!g)return;const st=rushSt(),q=RF.q.tri
  g.innerHTML=l.map(c=>{const u=st.used.includes(c.id),s=RSEL.includes(c.id);return`<button class="rush-c ${u?"used":""} ${s?"sel":""}" ${u?"disabled":""} onclick="rushPick('${c.id}')" title="${c.n}"><img src="${IMG[c.id]}" alt="${c.n}"><span>${c.n}</span>${s?`<b class="bd">${RSEL.indexOf(c.id)+1}</b>`:""}</button>`}).join("")||`<div class="inf" style="grid-column:1/-1">Aucun résultat</div>`}
 function rushPick(id){const i=id?RSEL.indexOf(id):-2;if(i==-2){}else if(i>=0)RSEL.splice(i,1);else if(RSEL.length<3&&rushFree().includes(id))RSEL.push(id);const y=$("menu").querySelector(".mp")?.scrollTop||0;rushView();const m=$("menu").querySelector(".mp");if(m)m.scrollTop=y}
 function rushRules(){const o=document.createElement("div");o.className="coin-ov";o.innerHTML=`<div class="rcp"><h2>⚔️ Rush Battle</h2><div class="rush-rules">
-• ${RUSH_LEVELS.length} niveaux à battre dans l’ordre.<br>• Les PV perdus par les ennemis <b>restent</b> jusqu’à leur défaite.<br>• Seulement les persos de ta box.<br>• Chaque perso ne combat <b>qu’une seule fois</b> par Rush, qu’il gagne ou qu’il perde.<br>• Il faut au moins ${RUSH_MIN} persos pour entrer.<br>• Conseillé : <b>${RUSH_RECO} persos</b> ou plus pour aller au bout (environ 6 par niveau).<br>• Tout se remet à zéro <b>chaque lundi</b>.<br>• « Abandonner » remet le Rush à zéro, sans redonner les récompenses déjà gagnées cette semaine.</div><button onclick="this.closest('.coin-ov').remove()">OK</button></div>`;document.body.appendChild(o)}
-function rushQuit(){if(!confirm("Abandonner le Rush ?\nTous tes persos redeviennent disponibles et les ennemis retrouvent leurs PV.\nLes récompenses déjà gagnées cette semaine ne seront pas redonnées."))return;const st=rushSt();st.lv=0;st.hp=null;st.used=[];RSEL=[];sv();rushView()}
+• ${RUSH_LEVELS.length} niveaux à battre dans l’ordre.<br>• Les PV perdus par les ennemis <b>restent</b> jusqu’à leur défaite.<br>• Seulement les persos de ta box.<br>• Chaque perso ne combat <b>qu’une seule fois</b> par Rush, qu’il gagne ou qu’il perde.<br>• Il faut au moins ${RUSH_MIN} persos pour entrer.<br>• Conseillé : <b>${RUSH_RECO} persos</b> ou plus pour aller au bout (environ 6 par niveau).<br>• Récompense : <b>${rushRwTxt(RUSH_RW)}</b>, seulement quand les ${RUSH_LEVELS.length} niveaux sont battus.<br>• Tout se remet à zéro <b>chaque lundi</b>.<br>• « Abandonner » remet le Rush à zéro, sans redonner la récompense si elle a déjà été gagnée cette semaine.</div><button onclick="this.closest('.coin-ov').remove()">OK</button></div>`;document.body.appendChild(o)}
+function rushQuit(){if(!confirm("Abandonner le Rush ?\nTous tes persos redeviennent disponibles et les ennemis retrouvent leurs PV.\nLa récompense, si elle a déjà été gagnée cette semaine, ne sera pas redonnée."))return;const st=rushSt();st.lv=0;st.hp=null;st.used=[];RSEL=[];sv();rushView()}
 
 /* ---- combat ---- */
 function rushGo(){const st=rushSt();if(RSEL.length!=3||st.lv>=RUSH_LEVELS.length)return;const lv=RUSH_LEVELS[st.lv];
@@ -99,7 +101,10 @@ function rushGo(){const st=rushSt();if(RSEL.length!=3||st.lv>=RUSH_LEVELS.length
  const st=rushSt(),lv=RUSH_LEVELS[st.lv],w=G.over=="P";RUSHON=false;
  EVT.forEach(id=>{if(!st.used.includes(id))st.used.push(id)});st.fights++;
  let rw="";
- if(w){if(!st.claimed.includes(st.lv)){st.claimed.push(st.lv);rushGive(lv.rw);rw="Récompense : "+rushRwTxt(lv.rw)}else rw="Récompense déjà reçue cette semaine.";st.lv++;st.hp=null}
+ if(w){st.lv++;st.hp=null;
+  if(st.lv<RUSH_LEVELS.length)rw=`Encore ${RUSH_LEVELS.length-st.lv} niveau${RUSH_LEVELS.length-st.lv>1?"x":""} pour gagner la récompense !`;
+  else if(!st.claimed.includes("fin")){st.claimed.push("fin");rushGive(RUSH_RW);rw="Récompense : "+rushRwTxt(RUSH_RW)}
+  else rw="Récompense déjà reçue cette semaine."}
  else st.hp=G.E.team.map(c=>c.alive?c.hp:0);
  sv();
  const left=G.E.team.filter(c=>c.alive).map(c=>c.n+" : "+c.hp+" PV").join(" · "),fin=w&&st.lv>=RUSH_LEVELS.length;

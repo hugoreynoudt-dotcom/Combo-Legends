@@ -13,11 +13,10 @@
    SÉRIE COMPLÈTE : la récompense « rw » se récupère dans la Bibliothèque
    (pieces = pièces dorées, orbs = Pièces Dragon, tickets). rw:null = pas encore de récompense.
 
-   Défis déjà prêts à réutiliser : chap("c2") chapitre terminé, MG_RUSH() Boss du Rush Battle,
+   Défis déjà prêts à réutiliser : chap("c2") chapitre terminé,
    MG_DB7() 7 Dragon Balls, MG_LOGIN(n) capsule quotidienne n jours de suite. */
 const chap=id=>({ok:()=>{const c=typeof STORY!="undefined"&&STORY.find(x=>x.id==id);return!!c&&chapFini(c)},
  p:()=>{const c=typeof STORY!="undefined"&&STORY.find(x=>x.id==id);if(!c||!c.stages)return"";return c.stages.filter(x=>SV.story.cleared.includes(x.id)).length+"/"+c.stages.length+" niveaux"}});
-const MG_RUSH=()=>({ok:()=>!!mgSv().rush,p:()=>""});
 const MG_DB7=()=>({ok:()=>(SV.dbballs||[]).length>=7,p:()=>Math.min(7,(SV.dbballs||[]).length)+"/7 Dragon Balls"});
 const MG_LOGIN=n=>({ok:()=>((SV.login||{}).best||0)>=n,p:()=>"Record : "+Math.min(n,(SV.login||{}).best||0)+"/"+n+" jours"});
 
@@ -32,7 +31,7 @@ const MANGA=[
  {id:"um",n:"SDBH · Universe Mission",dossier:"images/manga/um/",rw:null,defis:[MG_BIENTOT(),MG_BIENTOT()]},
  {id:"bbm",n:"SDBH · Big Bang Mission",dossier:"images/manga/bbm/",rw:{orbs:25,pieces:500},defis:[
   {d:"Terminer le Chapitre 1 de l’Histoire",...chap("c1")},
-  {d:"Battre le Boss du Rush Battle",...MG_RUSH()},
+  MG_BIENTOT(),
   {d:"Réunir les 7 Dragon Balls",...MG_DB7()}]},
  {id:"ugm",n:"SDBH · Ultra God Mission",dossier:"images/manga/ugm/",rw:null,defis:[MG_BIENTOT(),MG_BIENTOT(),MG_BIENTOT(),MG_BIENTOT()]},
  {id:"meteor",n:"SDBH · Meteor Mission",dossier:"images/manga/meteor/",rw:null,defis:[MG_BIENTOT(),MG_BIENTOT()]},
@@ -105,10 +104,6 @@ function mgIcone(){const menu=$("menu");if(!menu.querySelector(":scope>.mb"))ret
 /* à chaque changement d'écran : on regarde si un défi vient d'être réussi */
 new MutationObserver(()=>{mgCheck();mgIcone()}).observe($("menu"),{childList:true});
 
-/* Rush Battle : le Boss (dernier niveau) vaincu une fois suffit pour le défi */
-if(typeof rushGive=="function"&&typeof RUSH_LEVELS!="undefined"){const base=rushGive;rushGive=function(r){base.apply(this,arguments);if(r===RUSH_LEVELS[RUSH_LEVELS.length-1].rw){mgSv().rush=1;sv();mgCheck()}}}
-/* Rush Battle déjà battu cette semaine avant la mise à jour */
-if(typeof RUSH_LEVELS!="undefined"&&SV.rush&&(SV.rush.claimed||[]).includes(RUSH_LEVELS.length-1)&&!mgSv().rush){mgSv().rush=1;sv()}
 
 /* au chargement : tomes des défis déjà réussis, sans message */
 mgCheck(true);mgIcone();
