@@ -34,9 +34,13 @@ let _musT=0;const musSoon=()=>{clearTimeout(_musT);_musT=setTimeout(musDetect,15
 new MutationObserver(musSoon).observe($("menu"),{childList:true,subtree:true,attributes:true,attributeFilter:["style"]});
 new MutationObserver(musSoon).observe($("app"),{attributes:true,attributeFilter:["style"]});
 /* le téléphone bloque le son tant qu'on n'a pas touché l'écran */
-const musStart=()=>{if(MUS.started)return;MUS.started=true;if(MUSCTX&&MUSCTX.state=="suspended")MUSCTX.resume();musDetect();musApply()};
-["pointerdown","touchstart","keydown"].forEach(e=>addEventListener(e,musStart,{passive:true}));
-document.addEventListener("visibilitychange",()=>{if(document.hidden){MUS.bg.pause();MUS.sum&&MUS.sum.pause()}else{MUS.sum&&MUS.sumOn&&!MUS.sum.ended&&MUS.sum.play().catch(()=>{});musApply()}});
+/* iPhone : jouer comme un lecteur de musique (sinon le bouton silencieux coupe tout) */
+try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+/* le téléphone met le moteur audio en pause (appli changée, écran verrouillé, appel) : on le relance à chaque toucher */
+const musWake=()=>{if(MUSCTX&&MUSCTX.state!="running")MUSCTX.resume().catch(()=>{})};
+const musStart=()=>{musWake();if(MUS.started){if(MUS.bg.paused&&!MUS.sumOn)musApply();return}MUS.started=true;musDetect();musApply()};
+["pointerdown","touchstart","touchend","click","keydown"].forEach(e=>addEventListener(e,musStart,{passive:true}));
+document.addEventListener("visibilitychange",()=>{if(document.hidden){MUS.bg.pause();MUS.sum&&MUS.sum.pause()}else{musWake();MUS.sum&&MUS.sumOn&&!MUS.sum.ended&&MUS.sum.play().catch(()=>{});musApply()}});
 /* son de lancement d'une invocation : la musique du portail se met en pause, puis revient quand tout est terminé */
 function musSummon(){
  if(!MUS.started||!musVol())return;
