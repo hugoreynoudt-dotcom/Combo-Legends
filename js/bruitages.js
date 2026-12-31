@@ -1,7 +1,7 @@
 /* ===== Petits bruitages quand on appuie sur un bouton (sons créés par le code, aucun fichier) =====
    Le volume suit le réglage du menu Musique ; on peut les couper dans Réglages > Musique. */
 const SFX={ctx:null,last:0};
-function sfxCtx(){if(!SFX.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{SFX.ctx=new C()}catch(e){return null}}if(SFX.ctx.state!="running")SFX.ctx.resume().catch(()=>{});return SFX.ctx}
+function sfxCtx(){if(!SFX.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{SFX.ctx=new C()}catch(e){return null}}if(SFX.ctx.state!="running")Promise.resolve(SFX.ctx.resume()).catch(()=>{});return SFX.ctx}
 /* une note : fréquence de départ -> fréquence d'arrivée, durée, forme d'onde, début (en secondes), force */
 function sfxNote(c,f0,f1,dur,type,at,lvl){const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+at;
  o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);

@@ -48,6 +48,14 @@
  #menu .invz{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:center;margin-bottom:10px}
  #menu .invz .pals,#menu .invz .inf,#menu .invd .act.iva{margin:0}
  #menu .invd .tauxb{margin-bottom:8px}
+}@media (min-width:601px) and (orientation:portrait){
+ #menu .invz{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:center;margin-bottom:10px}
+ #menu .invz .pals,#menu .invz .inf,#menu .invd .act.iva{margin:0}
+ #menu .invd .tauxb{margin-bottom:8px}
+}@media (min-width:601px) and (max-width:700px){
+ #menu .invz{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:center;margin-bottom:10px}
+ #menu .invz .pals,#menu .invz .inf,#menu .invd .act.iva{margin:0}
+ #menu .invd .tauxb{margin-bottom:8px}
 }
 /* Vedettes : la lueur suit la forme réelle de la carte (drop-shadow) ;
    rendu lissé (couche GPU) pour éviter l'effet pixelisé des grandes images réduites */

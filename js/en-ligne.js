@@ -33,7 +33,7 @@ function dlg(html,btns){const o=document.createElement("div");o.className="coin-
 /* ---------- style ---------- */
 document.head.insertAdjacentHTML("beforeend",`<style>
 .pvt{display:flex;gap:8px;justify-content:center;margin:8px 0}.pvt div{width:30%;max-width:96px;text-align:center}.pvt img{width:100%;border-radius:8px;display:block}.pvt small{font-size:11px;line-height:1.2;display:block;margin-top:3px}
-.pvcode{font-size:40px;font-weight:900;letter-spacing:8px;color:#ffd54a;text-shadow:0 2px 6px #000;margin:10px 0;user-select:all}
+.pvcode{font-size:40px;font-weight:900;letter-spacing:8px;color:#ffd54a;text-shadow:0 2px 6px #000;margin:10px 0;-webkit-user-select:all;user-select:all}
 #pvc{font:inherit;font-size:22px;font-weight:800;letter-spacing:5px;text-transform:uppercase;text-align:center;width:8.5em;max-width:100%;padding:8px;border-radius:10px;border:2px solid #fff6;background:#0006;color:#fff}
 .pvb{position:fixed;top:calc(6px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:60;background:rgba(10,30,70,.88);color:#fff;border:1px solid #7fb2ff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;white-space:nowrap;pointer-events:none;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
 .pvb.w{background:rgba(120,70,0,.9);border-color:#ffd54a}.pvb.dc{background:rgba(140,20,20,.92);border-color:#ff8a8a}

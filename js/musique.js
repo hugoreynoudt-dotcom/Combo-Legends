@@ -42,7 +42,7 @@ function musPlain(){if(MUS.noCtx)return;MUS.noCtx=true;const o=MUS.bg,n=new Audi
  n.loop=true;n.preload="auto";n.volume=0;if(MUS.cur){n.src=MUS.cur;try{n.currentTime=o.currentTime}catch(e){}}MUS.bg=n;
  if(MUS.sum&&MUS.sum._g){clearInterval(MUS.sum._f);MUS.sum.pause();MUS.sum=null}musApply()}
 let _musChk=0;
-const musWake=()=>{if(!MUSCTX||MUS.noCtx||MUSCTX.state=="running")return;MUSCTX.resume().catch(()=>{});
+const musWake=()=>{if(!MUSCTX||MUS.noCtx||MUSCTX.state=="running")return;Promise.resolve(MUSCTX.resume()).catch(()=>{});
  clearTimeout(_musChk);_musChk=setTimeout(()=>{if(MUSCTX.state!="running")musPlain()},1500)};
 const musStart=()=>{musWake();if(MUS.started){if(MUS.bg.paused&&!MUS.sumOn)musApply();return}MUS.started=true;musDetect();musApply()};
 ["pointerdown","touchstart","touchend","click","keydown"].forEach(e=>addEventListener(e,musStart,{passive:true}));

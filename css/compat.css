@@ -1,0 +1,32 @@
+/* ===== Base de compatibilité iPhone (Safari) + Android (Chrome) =====
+   Chargée EN PREMIER. Reprend les correctifs mobiles de normalize.css / modern-normalize
+   et ajoute ceux propres au jeu. Les autres fichiers CSS viennent par-dessus.
+
+   RÈGLES À SUIVRE pour que le jeu marche partout :
+   1. Pas de container-type sur le body en mode téléphone (bug Safari → écran noir).
+      Une règle « téléphone » s'écrit en @container (pour le PC) ET en @media juste après (pour les téléphones).
+   2. Toujours mettre -webkit-backdrop-filter et -webkit-user-select à côté de backdrop-filter / user-select.
+   3. Hauteur plein écran : écrire 100vh puis 100dvh (les vieux iPhone ne connaissent pas dvh).
+   4. Le son ne démarre qu'après un toucher de l'écran (voir js/musique.js). */
+
+/* la page prend toute la hauteur de l'écran (sinon le body fait 0 px et Safari cale les fenêtres dessus) */
+html{height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-height:100%;min-height:100dvh}
+
+/* toucher : pas de surbrillance grise sur iPhone, pas de délai ni de zoom au double-tap */
+html{-webkit-tap-highlight-color:transparent}
+button,a,[onclick],input,select,label{touch-action:manipulation}
+
+/* pas de « tirer pour recharger » ni d'effet élastique qui fait bouger tout le jeu */
+html,body{overscroll-behavior:none}
+
+/* les images et boutons ne se sélectionnent pas et ne s'ouvrent pas en appui long */
+img{-webkit-user-drag:none;-webkit-touch-callout:none}
+button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+
+/* iPhone zoome tout seul sur un champ de texte de moins de 16 px : on l'en empêche */
+@supports (-webkit-touch-callout:none){input,select,textarea{font-size:max(16px,1em)!important}}
+
+/* police et boutons identiques partout */
+button,input,select,textarea{font-family:inherit}

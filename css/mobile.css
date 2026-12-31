@@ -22,8 +22,35 @@
  .mg{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
  /* champs de recherche et listes : texte lisible, pas de zoom automatique sur iPhone */
  .mp input,.mp select{font-size:16px;min-height:44px}
+}@media (max-width:600px){
+ /* le panneau suit la vraie hauteur visible (barre d'adresse comprise) */
+ .mp,.mp.wide{width:min(96cqw,900px);height:min(92vh,760px);height:min(92dvh,760px)}
+ #menu{padding-left:8px;padding-right:8px}
+ /* barre de ressources : tout sur une ligne */
+ .rb2{flex-wrap:nowrap;gap:6px;font-size:13px;justify-content:space-between}
+ .rb2>*{white-space:nowrap}
+ .rb2 img{width:18px;height:18px;margin-right:2px}
+ /* onglets : colonnes de même largeur, plus faciles à toucher */
+ .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:6px}
+ .tabs button{padding:10px 2px;font-size:12.5px;min-height:44px;margin:0;white-space:normal;line-height:1.2;letter-spacing:-.1px}
+ /* barre d'actions du bas : boutons larges, hauteur confortable */
+ .mp .act,.act{padding-right:0;gap:8px}
+ .act button,.mp .act button{flex:1 1 0;min-width:0;min-height:48px;font-size:15px;padding:8px 10px}
+ /* tous les boutons du menu : zone tactile d'au moins 44 px */
+ .mp button,#menu button{min-height:44px}
+ .mp .mb button{min-height:48px}
+ /* petits boutons « Info » des événements */
+ .bn .cp,.bn button,.bn .inf,.bn .ibtn{min-height:44px;min-width:44px}
+ /* grilles de cartes : 3 par ligne sur un petit écran */
+ .mg{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+ /* champs de recherche et listes : texte lisible, pas de zoom automatique sur iPhone */
+ .mp input,.mp select{font-size:16px;min-height:44px}
 }
 @container (max-width:360px){
+ .rb2{font-size:12px;gap:4px}
+ .rb2 img{width:16px;height:16px}
+ .tabs{grid-template-columns:repeat(auto-fit,minmax(88px,1fr))}
+}@media (max-width:360px){
  .rb2{font-size:12px;gap:4px}
  .rb2 img{width:16px;height:16px}
  .tabs{grid-template-columns:repeat(auto-fit,minmax(88px,1fr))}

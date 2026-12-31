@@ -1,10 +1,8 @@
-/* Le corps de la page sert de « conteneur » : les règles @container (téléphone) suivent sa largeur.
-   Sur téléphone il fait toute la largeur de l'écran, donc rien ne change. */
-body{container-type:inline-size}
-/* iPhone (Safari) : les fenêtres « plein écran » prennent la taille du conteneur (le body) au lieu de l'écran.
-   Sans hauteur, le body fait 0 px → écran tout noir. On lui donne donc toute la hauteur de l'écran. */
-html{height:100%}
-body{min-height:100%}
+/* Règles « téléphone » : chaque bloc @container a une copie @media juste après (voir css/compat.css).
+   - Sur téléphone (iPhone et Android) : PAS de conteneur. Safari a des bugs avec container-type
+     (les fenêtres plein écran se calaient sur le body de 0 px → écran noir). Les copies @media prennent le relais.
+   - Sur PC : le body (étroit, centré) sert de conteneur, les règles @container suivent sa largeur. */
+html.pc body{container-type:inline-size}
 
 /* PC : écran vertical au format téléphone, centré */
 html.pc{height:100%;background:#07060d radial-gradient(circle at 50% 40%,#2a1a50,#07060d 70%)!important}

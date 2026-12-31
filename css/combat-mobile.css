@@ -1,4 +1,4 @@
-﻿/* VERSION TEST : terrain téléphone */
+/* VERSION TEST : terrain téléphone */
 body.mob-fight{overflow:hidden}
 body.mob-fight #snd{display:none}
 #app.mob{padding:0;gap:0;max-width:none}
@@ -41,7 +41,7 @@ body.mob-fight #snd{display:none}
 .cmb-popbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .cmb-popb{flex:1 1 40%;min-height:46px;margin:0;border:0;border-radius:12px;font:inherit;font-size:14px;font-weight:800;color:#fff;background:#3a3f5c;cursor:pointer}
 .cmb-popb.main1{background:linear-gradient(180deg,#6ea0ff,#2f6fdc)}
-.cmb .ch,.cmb-card{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.cmb .ch,.cmb-card{-webkit-user-select:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 /* Infos du combat repliables : réduites, une pastille sur le côté gauche + seulement les boutons d'action */
 .cmb-strip .cmb-itog{min-height:26px!important;margin:0 0 2px;padding:2px 10px;font-size:12px;font-weight:700;border-radius:999px;background:#2b2560;color:#fff;border:1px solid rgba(255,255,255,.25);box-shadow:none}
 .cmb-strip.mini{left:4px;transform:translateY(-50%);max-width:58%;padding:3px;gap:2px;align-items:flex-start;background:rgba(10,8,30,.55);border-color:rgba(255,255,255,.12)}

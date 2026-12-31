@@ -4,9 +4,10 @@
 <title>Combo Legends – Prototype</title>
 <script>
 /* PC (écran plus large que haut) : le jeu s'affiche en écran vertical de téléphone, centré (voir css/pc.css).
-   Les règles « téléphone » du CSS utilisent @container : elles suivent la largeur du jeu, pas celle de l'écran. */
+   Les règles « téléphone » du CSS existent en @container (PC) et en @media (iPhone/Android) : voir css/compat.css. */
 (()=>{const f=()=>document.documentElement.classList.toggle("pc",innerWidth>innerHeight&&innerWidth>700);f();addEventListener("resize",f)})();
 </script>
+<link rel="stylesheet" href="css/compat.css">
 <link rel="stylesheet" href="css/pc.css">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/ajouts.css">
