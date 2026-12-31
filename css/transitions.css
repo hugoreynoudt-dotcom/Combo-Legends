@@ -1,14 +1,16 @@
 /* ===== Transitions entre les écrans (légères : seulement déplacement et transparence) ===== */
-.mp.trfwd{animation:trfwd .26s cubic-bezier(.2,.8,.25,1) both}
-.mp.trback{animation:trback .26s cubic-bezier(.2,.8,.25,1) both}
+.mp.trfwd{animation:trfwd .26s cubic-bezier(.2,.8,.25,1) backwards}
+.mp.trback{animation:trback .26s cubic-bezier(.2,.8,.25,1) backwards}
 .mp.trsame{animation:trsame .14s ease-out both}
 @keyframes trfwd{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
 @keyframes trback{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
 @keyframes trsame{from{opacity:.55}to{opacity:1}}
-.mb.trhub{animation:trhub .3s ease-out both}
+.mb.trhub{animation:trhub .3s ease-out backwards}
 @keyframes trhub{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
-#app.trbattle{animation:trbat .45s cubic-bezier(.2,.8,.2,1) both}
-@keyframes trbat{from{opacity:0;transform:scale(1.07)}to{opacity:1;transform:none}}
+/* « backwards » et non « both » : une fois finie, l'animation ne laisse aucun transform sur #app.
+   Sinon le plateau (.cmb en position fixed) se cale sur #app (0 px de haut) au lieu de l'écran → écran noir. */
+#app.trbattle{animation:trbat .45s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes trbat{from{opacity:0}to{opacity:1}}
 .trflash{position:fixed;inset:0;z-index:9000;background:#fff;pointer-events:none;animation:trfl .45s ease-out both}
 @keyframes trfl{0%{opacity:.7}100%{opacity:0}}
 .coin-ov,.fuov,.shopov{animation:trov .22s ease-out both}
