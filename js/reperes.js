@@ -8,13 +8,16 @@
      aucun élément du jeu : il lit seulement leur position ;
    - aucune fonction du jeu n'est remplacée, rien n'est enregistré dans la sauvegarde.
 
-   POUR TOUT RETIRER : supprimer la ligne <script src="js/reperes.js"></script> dans index.html
-   (et ce fichier). Pour juste masquer les repères : mettre REPERES_ACTIF à false ci-dessous.
+   VISIBILITÉ (actuellement : MASQUÉS pour tout le monde) :
+   - pour les réafficher pour tout le monde : mettre REPERES_ACTIF à true ci-dessous ;
+   - pour les voir juste sur son appareil, sans rien changer au code : ouvrir le site avec ?reperes
+     à la fin de l'adresse (ex : …/Combo-Legends/?reperes).
+   POUR TOUT RETIRER : supprimer la ligne <script src="js/reperes.js"></script> dans index.html (et ce fichier).
 
    Dans la console du navigateur : REPERES.liste() affiche le tableau code → élément. */
 (()=>{
-const REPERES_ACTIF=true;
-if(!REPERES_ACTIF)return;
+const REPERES_ACTIF=false;
+if(!REPERES_ACTIF&&!/[?&]reperes\b/.test(location.search))return;
 
 /* ce qui reçoit un repère, dans l'ordre de lecture de l'écran.
    z = zone (cadre en pointillés, étiquette orange) · s = sprite / élément (étiquette cyan) */
